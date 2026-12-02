@@ -12,7 +12,7 @@ click text:"Add to Cart",waitFor:30
 captureScreen name:"Demoblaze HomePage"
 if imageFound(text:"Product added",waitFor:20)
 	Log "Product added"
-	click text:"OK"
+	click text:"OK",DPI:144,waitFor:10
 end if
 
 click text:"Cart"
@@ -24,3 +24,4 @@ end if
 typetext altKey,F4
 
 wait 1
+
