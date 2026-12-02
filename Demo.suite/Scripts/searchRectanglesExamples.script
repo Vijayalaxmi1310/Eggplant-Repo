@@ -1,0 +1,62 @@
+--- form the rectangle down to the text
+customRectDown "MacBook air",[0,30],[-70,40]
+
+--- form the rectangle beside the text
+customRectSide "Home",[50,-3],[350,30]
+
+
+
+
+
+
+
+
+to handle customRectDown elementName,tl,br
+put imageRectangle(text:elementName) into rect
+set topLeftCord to rect.topLeft+tl
+log "Top Left Cord: " & topLeftCord
+set bottomRightCord to rect.bottomRight+br
+log "Bottom Right Cord: " & bottomRightCord
+set the searchRectangle to [topLeftCord, bottomRightCord]
+log readText(the searchRectangle)
+end customRectDown
+
+to handle customRectSide elementName,tl,br
+set rect1 to imageRectangle(text:elementName)
+set topLeftCord1 to rect1.topLeft+tl
+set bottomRightCord1 to rect1.bottomRight+br
+set the searchRectangle to [topLeftCord1, bottomRightCord1]
+log readText(the searchRectangle)
+end customRectSide
+
+
+typetext "start "" "DEEM for IFT-IPST""
+
+
+put quote&"start"&&quote&quote&&quote&"DEEM for IFT-IPST"&quote into theText
+log theText
+
+
+
+to handle loginToEnovia username, password
+	if ImageFound(text: "oq124f", waitFor:30)
+		log "username already entered"
+	else
+		Click imageName:"Username",waitFor:30
+		TypeText username
+	end if
+	#TypeText tabKey
+	Click imageName:"Password",waitFor:30
+	TypeText password
+	Click text:"Logon", wait:20, caseSensitive:Yes
+	wait 5
+	click imageName:"ChooseaRole",waitFor:20
+	Click text:"SITE-SUPPORT"
+	wait 3
+	Click text:"Apply Role and Project",waitFor:20
+	if ImageFound(text: "ENOVIA Home", waitFor:60)
+		log "Application Launch Successfully"
+	else
+		logError "Enovia Login Failed" 
+	end if
+end loginToEnovia

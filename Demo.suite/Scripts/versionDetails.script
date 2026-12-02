@@ -1,0 +1,100 @@
+put version() into epVersion
+ 
+Log "========== Eggplant Environment =========="
+Log "Eggplant Version: " && epVersion.eggplant
+Log "Eggplant Build: " && epVersion.buildnumber
+Log "EPGW Version: " && epVersion.epgw
+Log "OCR Version: " && ocrVersion()
+Log "SenseTalk Version: " && epVersion.sensetalk
+Log "Platform: " && epVersion.platform
+Log "Architecture: " && epVersion.architecture
+Log "Commit Hash: " && epVersion.commithash
+ 
+Log "========== OCR / Text Settings =========="
+Log "Text Style: " && the textStyle
+ 
+Log "=========================================="
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+log "Current EPGW version: " & epgwVersion()
+
+
+log version().epgw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-----------------
+log the ocrVersion
+put -
+log ocrVersion()
+put -
+log the ocrBuild
+put -
+log ocrBuild()
+
+---------------
+
+put -
+put -
+
+log the ocrVersion
+log ocrVersion()
+log the ocrBuild
+log ocrBuild()
+
+log "hello"
+log "hello"

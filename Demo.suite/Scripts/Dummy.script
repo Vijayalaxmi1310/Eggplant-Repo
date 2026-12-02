@@ -1,3 +1,28 @@
 ﻿to logSuiteFolder
 	log suiteInfo().imagesFolder
 end logSuiteFolder
+
+log epgwVersion()
+
+log "Current EPGW version: " & epgwVersion()
+
+log "This script is running using OCR version " & ocrVersion() -- logs the current version of OCR being used (i.e. 12.4)
+
+put multiplication()
+
+
+function multiplication
+	put 5 * 3
+end multiplication
+
+set global Total to 100
+put getTotal() into total
+log total
+
+
+function getTotal
+  return global total
+end getTotal
+
+
+log OSInfo()

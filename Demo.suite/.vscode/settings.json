@@ -1,0 +1,22 @@
+
+{
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.trimAutoWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.rulers": [100],
+  "files.encoding": "utf8",
+  "cSpell.words": [
+    "SenseTalk",
+    "Eggplant",
+    "EggplantFunctional",
+    "SUT",
+    "Sensetalk",
+    "ImageFound",
+    "WaitFor",
+    "OCR",
+    "DAI"
+  ]
+}

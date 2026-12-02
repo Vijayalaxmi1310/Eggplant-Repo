@@ -1,0 +1,65 @@
+﻿set the numberFormat to "0.0.00.0"
+#set value to "0.0.26.9" as Number
+put "0.0.26.9" into value
+put value as number into numberVal
+log numberVal
+
+
+set myString to "0.0.26.9"
+set myNumber to myString as number
+
+put myNumber
+
+
+validateVersionFormat "0.0.26.9"
+to validateVersionFormat versionValue
+	set versionComponents to split(versionValue, ".")
+	set numericComponentCount to 0
+	put the number of items of versionComponents into actualComponentCount
+	repeat with each item versionComponent of versionComponents
+		if versionComponent is a number then
+			add 1 to numericComponentCount
+		end if
+	end repeat
+	if actualComponentCount is equal to numericComponentCount then
+		Log "Version validation passed: " & versionValue
+	else
+		Log "Version validation failed: " & versionValue
+	end if
+end validateVersionFormat
+
+
+set versionValue to "0.0.26.9"
+
+set versionComponents to split(versionValue, ".")
+
+put item 1 of versionComponents into majorVersion
+put item 2 of versionComponents into minorVersion
+put item 3 of versionComponents into patchVersion
+put item 4 of versionComponents into buildVersion
+Log majorVersion, minorVersion, patchVersion, buildVersion
+
+
+
+
+
+Log validateVersionFormat ("0.0.26.9")
+
+to validateVersionFormat versionValue
+	set versionComponents to split(versionValue, ".")
+	set numericComponentCount to 0
+	put the number of items of versionComponents into actualComponentCount
+	repeat with each item versionComponent of versionComponents
+		if versionComponent is a number then
+			add 1 to numericComponentCount
+		end if
+	end repeat
+	if actualComponentCount is equal to numericComponentCount then
+		Log "Version validation passed: " & versionValue
+		set isValidVersion to True
+	else
+		Log "Version validation failed: " & versionValue
+		set isValidVersion to False
+	end if
+	return isValidVersion
+end validateVersionFormat

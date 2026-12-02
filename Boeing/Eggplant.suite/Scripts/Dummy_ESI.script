@@ -1,0 +1,4 @@
+Connect name:"C:\Users\vijayalaxmi.kummari\Downloads\Screen_Capture 2.png", type:"screenshot"
+set the SearchRectangle to (704,185,854,735)
+	put ReadText(the SearchRectangle, ignoreSpaces:Yes,ignoreNewLines:Yes,AggressiveTextExtraction:Yes,DPI:72) into headingText
+	Log "Display Types available " & headingText

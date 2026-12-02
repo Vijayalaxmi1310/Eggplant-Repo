@@ -23,3 +23,19 @@ log universal firstName
 set the suiteVariables.suiteName to "firstEggplant Suite"
 
 log suiteName
+
+
+
+
+put dummyAPI_Get().responseBody into apiResponse
+log apiResponse
+put dummyAPI_Get().statusCode into actualStatusCode
+assert that actualStatusCode is 200
+
+
+
+put imageLocation(text:"Sauce Labs Backpack") into productName
+
+put readText([productName.x-70,productName.y+40],[productName.x,productName.y+200]) into productPrice
+log productPrice
+

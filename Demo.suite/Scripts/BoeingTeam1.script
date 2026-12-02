@@ -1,0 +1,248 @@
+﻿TypeText "181687", returnKey
+#TypeText DEEM
+#log RemoteClipboard() 
+launchEnoviaApp
+
+loginToEnovia "oq124f","Boeingindia@123"
+#Click imageName:"Enovia_Home_Icon.png", waitFor:20
+
+--Step2 Search for Product
+
+searchProductID "787 Section 46"
+-- Send to Product Editor
+sendToProductEditor
+
+--Step3: Associate Action ID
+associateActionID
+
+--Step4 Insert Instances
+(*, contrast:"On", contrastColor:"AutoDetect", contrastTolerance:"98"
+Rightclick text:item 2 of EveryImageLocation(text:"787 Section 46", contrast:"On", contrastColor:"AutoDetect", contrastTolerance:"98", SearchRectangle:(386,129,777,968))*)
+
+RightClick imageName:"787_Section_46_Node.png", waitFor:20
+Click text:"Open Assembly in Instance View",waitFor:20
+Click text:<"787 Section 46", not followed by " - Configured">,SearchRectangle:(778,135,1968,942)
+
+
+set the searchRectangle to []
+
+put imageLocation(text:"Type") into type
+set the searchRectangle to [[Type.x+150,Type.y+1],[Type.x+100,Type.y+30]]
+put readText(the searchRectangle) into typeValue
+
+Typetext "236Z2089-063_AS"
+
+put 063 into n1
+put "236Z2089"&"-"&n1
+
+put "236Z2089-063_AS" into theValue
+getNewValue theValue
+
+to getNewValue theValue
+	
+	
+	
+	-- Extract the number
+	put char 10 to 12 of theValue as number into theNumber
+	
+	-- Increment by 1
+	add 1 to theNumber
+	
+	
+	-- Replace the old number
+	put "236Z2089-" & theNumber & "_AS" into theValue
+	
+	put theValue into theValue
+	log theValue
+end getNewValue
+
+
+
+
+put getNewValue1(theValue) into theValue
+
+log theValue
+
+
+
+to getNewValue1 theValue
+	
+	put char 10 to 12 of theValue as number into theNumber
+	add 1 to theNumber
+	
+	put format("%03d", theNumber) into theNewNumber
+	
+	put "236Z2089-" & theNewNumber & "_AS" into theValue
+	
+	return theValue
+	
+	set theValue to the suiteVariables.theValue
+	log the suiteVariables.theValue
+end getNewValue1
+
+
+put "236Z2089-063_AS" into theValue
+
+put getNewValue1(theValue) into theValue
+
+log theValue
+
+
+
+put "236Z2089-063_AS" into theValue
+
+-- Extract the 3-digit number
+
+put char 10 to 12 of theValue into theNumber
+
+-- Increment the number
+add 1 to theNumber
+
+-- Convert to a 3-digit string
+put format("%03d", theNumber) into theNewNumber
+
+-- Update the original variable
+put "236Z2089-" & theNewNumber & "_AS" into theValue
+
+log theValue
+
+
+typetext "236Z2089-063_AS"
+
+
+
+to handle launchEnoviaApp
+	typetext windowsKey,r
+	waitFor 30, text:"Type the name"
+	typetext "C:\Program Files\DEEM\DEEM.exe", returnKey
+	waitFor 60, text:"Favorites"
+	Click text:"Boeing Commercial Airplanes", waitFor:20
+	Click text:"787 Dreamliner", waitFor:40
+	Click text:"Enovia LCA", waitFor:40
+	Click text:"General Design Functionality", waitFor:40
+	If ImageFound(text:"ENOVIA/CATIA V5", waitFor:30)
+		Click text:"OK", waitFor:30
+	end if
+	
+	if imageFound(imageName:"Role_Selection_Checkbox")
+		click FoundImageLocation()
+	else
+		Log "Already clicked the checkbox"
+	end if
+end launchEnoviaApp
+
+
+to handle loginToEnovia username, password
+	if ImageFound(text: "oq124f", waitFor:30)
+		log "username already entered"
+	else
+		Click text:"Username",Hotspot:[120,0]
+		TypeText username
+	end if
+	
+	#TypeText tabKey
+	Click text:"Password",Hotspot:[120,1]
+	TypeText password
+	Click text:"Logon", wait:20
+	wait 5
+	click imageName:"ChooseaRole",waitFor:20
+	Click text:"SITE-SUPPORT"
+	wait 3
+	Click text:"Apply Role and Project",waitFor:20
+	
+	if ImageFound(text: "ENOVIA Home", waitFor:60)
+		log "Application Launch Successfully"
+	else
+		logError "Enovia Login Failed" 
+	end if
+end loginToEnovia
+
+put "The command"&&quote&"Query"&quote&&"is in progress"
+
+wait until not imageFound("The command"&&quote&Expand&quote&&"is in progress")
+
+wait until not imageFound("The command"&&quote&"Query"&quote&&"is in progress")
+
+to handle searchProductID productID
+	Click imageName:"Enovia_Search_Tree_Icon.png", waitFor:20
+	WaitFor 30, text:"ENOVIA Search Tree"
+	#click text:<not preceded by 0 to 5 characters,"Search",not followed by characters>
+	set the searchrectangle to (7,30,360,972)
+	click item 2 of everyImageLocation(text:<not preceded by "DMU ","Search",not followed by characters>)+[-60,1]
+	log MouseLocation()
+	Click Text:"Engineering Life Cycle",Hotspot:[-40,1]
+	Click Text:"Product Class",Hotspot:[-40,1]
+	click text:<"Product", not followed by " Class">
+	set the searchrectangle to empty
+	set the SearchRectangle to (364,0,1980,969)
+	Click text:"Product ID",Hotspot:[0,20]
+	TypeText productID
+	Click imageName:"Product_Search_Button.png", waitFor:30
+	if ImageFound(text:"787 Section 46", waitFor:30,searchrectangle:(359,583,1975,941))
+		log "Product Search Sucessful"
+	end if
+end searchProductID
+
+
+Drag imageName:"171_chrome"
+Drop imageLocation(imageName:"171_chrome")+[0,50]
+
+
+
+to handle sendToProductEditor
+	rightclick item 2 of everyImageLocation(text:"787 Section 46",searchRectangle:(359,583,1975,941))
+	Click text:"Send To", waitFor:30
+	Click text:"Product Editor", waitFor:30
+	set the searchrectangle to empty
+	if ImageFound(text:"Do you want to Save the current Search", waitFor:60)
+		click text:"No",caseSensitive:yes
+	end if
+end sendToProductEditor
+
+
+to handle associateActionID
+	Click imagename:"Associate_Icon", waitfor:20
+	Click text:"Action ID",Hotspot:[0,20]
+	TypeText "*787*"
+	Click imageName:"Product_Search_Button.png", waitFor:30
+	if ImageFound(text:"763-480 787 F&l", waitFor:30,searchrectangle:(359,583,1975,941))
+		click FoundImageLocation()
+		Click text:"OK", SearchRectangle:(359,583,1975,1000)
+	end if
+	
+	Click imageName:"Close_search_window.png", waitFor:10
+end associateActionID
+
+
+put imageLocation(text:"Insert under") into rightsideInstance
+set the searchRectangle to [[rightsideInstance.x-120,rightsideInstance.y+10],[rightsideInstance.x+300,rightsideInstance.y+600]]
+wait 5
+
+
+
+
+put "236Z2089-063_AS" into theValue
+
+
+doubleclick text:<"236Z2089-063_AS", not followed by ".7">,waitFor:8
+
+Doubleclick text:<"Vijaya", not followed by "laxmi">,waitFor:8
+
+
+log everyImageLocation(text:"236Z2089-063_AS")
+
+
+
+DoubleClick {Text:"236Z2089-063_AS", ValidPattern:"^236Z2089-063_AS$", CaseSensitive:Yes, IgnoreSpaces:No, IgnoreUnderscores:No, WaitFor:1}
+
+
+
+put "236Z2089-063_AS" into targetText
+DoubleClick (Text:<not preceded by (1 to 2 characters, " "), targetText, not followed by "(" then not followed by characters then not followed by ")">, CaseSensitive:Yes)
+
+
+put "Vijaya" into targetText1
+
+DoubleClick (Text:<not preceded by (1 to 2 characters, " "), targetText1, not followed by "(" then not followed by characters then not followed by ")">, CaseSensitive:Yes)
+
+

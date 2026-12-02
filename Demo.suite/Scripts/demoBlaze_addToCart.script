@@ -1,13 +1,17 @@
-﻿params sutName
+﻿(*params sutName
 set sutName to "171 SUT"
 Connect sutName
-wait 5
+wait 5*)
 typetext windowsKey,r
 typetext "chrome demoblaze.com",returnKey
+
 waitFor 40,text:"Product Store"
+captureScreen name:"Demoblaze HomePage"
 --- select the product
 click text:"Samsung galaxy s6"
+captureScreen name:"Product Page"
 click text:"Add to Cart",waitFor:30
+captureScreen name:"Demoblaze HomePage"
 if imageFound(text:"Product added",waitFor:20)
 	Log "Product added"
 	click text:"OK"
@@ -22,4 +26,3 @@ end if
 typetext altKey,F4
 
 wait 1
-Disconnect sutName

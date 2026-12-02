@@ -1,0 +1,18 @@
+﻿put  "rmdir /s /q " &&"%APPDATA%\"&Keysight into tCommand
+log tCommand
+
+
+set the SendShiftForCaps to No
+put  "rmdir /s /q " &&"%APPDATA%"&"\"&Keysight into tCommandN
+log tCommandN
+
+
+
+Connect {
+	name:"￹optional identifier￺TP-EPF-TOKEN￻",
+	serverID:"￹file\path\to\screenshot.png￺TP-EPF-TOKEN￻",
+	type:"screenshot",
+}
+
+
+

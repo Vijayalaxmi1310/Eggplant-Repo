@@ -1,0 +1,28 @@
+﻿to connectSUT
+	Log "SUT Connected"
+end connectSUT
+
+
+to launchWebApp browserName, appURL
+
+end launchWebApp
+
+
+to loginApp userName,password
+
+end loginApp
+
+
+to searchProduct productID
+
+end searchProduct
+
+
+to associateActionID actionID
+
+end associateActionID
+
+
+to logOut
+
+end logOut

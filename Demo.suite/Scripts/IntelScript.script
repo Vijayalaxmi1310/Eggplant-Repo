@@ -1,0 +1,42 @@
+﻿to handle copy_log
+	(*	Typetext "cd /home", return*)
+	Typetext "dmesg > dmesg.text", return
+	Utility.Naming_Folder
+	
+	wait 2
+	
+	shell "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.181:/home/root/dmesg.txt"&&quote&ResourcePath(global folderName)&quote&& ">"&&quote&ResourcePath(global foldername)&"/processlogs.txt"&quote&" 2>&1"
+	
+	
+	shell "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.181:/home/root/dmesg.text" &&"&C:/Users/pandeyat/OneDrive - Intel Corporation/Desktop/All/Eggplant/CNIC.suite/Resources/Dlogs_25.09.26_12.22"
+	
+	Log ResourcePath(global folderName)
+	(*Log quote&"C:/ProgramData/Eggplant/Agent/suites/Atul_run_agent/.run/ADQ.suite/Resources"&global folderName&quote*)
+	wait 2
+	(*validate_logs.verify_VSI_exhaust*)
+end copy_log
+
+
+to handle Naming_Folder
+	put "/Dlogs_"&FormattedTime(dd&"."&MM&"."&YY&"_"&HH&"."&m) into global folderName
+	create folder ResourcePath(global folderName)
+	(*	create folder "C:/ProgramData/Eggplant/Agent/suites/Atul_run_agent/.run/ADQ.suite/Resources"&global folderName*)
+	Log ResourcePath(global folderName)
+end Naming_Folder
+
+
+
+put "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.181:/home/root/dmesg.txt"&&quote&ResourcePath(global folderName)&quote&& ">"&&quote&ResourcePath(global foldername)&"/processlogs.txt"&quote&" 2>&1"
+
+put "/c scp -v root@10.123.200.181:/home/root/dmesg.text"&&quote&ResourcePath(global folderName)&quote&& ">"&&ResourcePath(global foldername)&"/processlogs.txt 2>&1" into argument
+
+shell  "C:\Windows\System32\cmd.exe",argument
+
+
+
+---------------------
+put "C:\Windows\System32\cmd.exe" into cmdPath
+
+put "/c scp root@192.168.1.171:/home/root/content.text " & quote & "C:\Temp\Logs\dmesg.text" & quote into cmdArgs
+
+shell cmdPath, cmdArgs

@@ -1,0 +1,143 @@
+﻿---- Typetext commands ---------
+
+TypeText windowsKey, "r"
+TypeText "chrome demoblaze.com",returnKey
+--- validation 
+WaitFor 60, text:"Product Store"
+if ImageFound(text:"Cart", waitFor:0)
+	Log "Application Launched successfully"
+else
+	LogError "The application not launched properly"
+end if
+
+
+Click imageName:"Home_menu"
+
+click text:"Home"
+
+
+---- Multiple ways ----
+log EveryImageLocation(text:"Samsung")
+
+click item 1 of EveryImageLocation(text:"Samsung")
+
+
+--- Inline searchRectangle
+click text:"Cart",SearchRectangle:(233,442,676,942),waitFor:0
+
+
+--- gloabl searchRectangle
+set the searchRectangle to (233,442,676,942)
+click text:"Phones"
+click text:"Laptops"
+click text:"Monitors"
+set the searchRectangle to empty
+
+
+-- (494, 581)
+-- 388,547
+-- 606,808
+
+put imageLocation(text:"CATEGORIES") into cate
+#set the searchRectangle to [[cate.x-100,cate.y-30],[cate.x+150,cate.y+300]]
+click text:"Phones",searchRectangle:[[cate.x-100,cate.y-30],[cate.x+150,cate.y+300]]
+click text:"Laptops",searchRectangle:[[cate.x-100,cate.y-30],[cate.x+150,cate.y+300]]
+click text:"Monitors"
+
+
+--- Hotspot can be used with Images, Text
+
+-- Image and hotspot
+click imageName:"Username_Demoblaze"
+typetext controlKey,a
+typetext "User1"
+
+
+--- Text and hotspot
+click text:"Password",hotspot:[0,60]
+typetext controlKey,a
+typehiddentext "Password"
+
+
+
+put imageRectangle(text:"Phones")
+
+put left of imageRectangle(text:"Phones")
+put center of imageRectangle(text:"Phones")
+
+
+-- ImageCollection
+
+
+click imageName:"Contacts_TSUT"
+log FoundImageInfo()
+
+
+click imageName:"Favorites_TSUT"
+
+repeat 2 times
+	ScrollWheelDown 3
+end repeat
+
+
+repeat until ImageFound(text:"HTC One M9", waitFor:4)
+	ScrollWheelDown 2
+end repeat
+
+click FoundImageLocation()
+
+
+repeat for 10 seconds
+	click text:"HTC One M9"
+end repeat
+
+
+ScrollWheelUp 4
+
+
+typetext downArrow
+
+
+typetext upArrow
+
+
+typetext altKey,leftArrow
+
+
+put  the long time
+
+
+put the date
+
+
+set  username to "Vijaya"
+set  password to "DummyPassword@123"
+#log global username
+#log global password
+
+
+set the suiteVariables.username_demo to "Vijayalaxmi"
+set the suiteVariables.password_demo to "pppppppp"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+﻿Utils.connectSUT
+Utils.launchWebApp "chrome","demoblaze.com"
+Utils.loginApp "testuser1","testpassword1"
+Utils.searchProduct "787 *"
+Utils.associateActionID "787 Product 64 Service"
+Utils.logOut
+
+
+
+click text:<"Product", not followed by " Class"  " Type">
+
+
+put imageLocation(text:<not preceded by "BOECACAssy","Product Class">) into PC
+set the searchRectangle to [[PC.x-50,PC.y-5],[PC.x+130,PC.y+160]]
+wait 3
+

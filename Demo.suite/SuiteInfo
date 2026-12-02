@@ -1,4 +1,7 @@
-﻿{EPVersionNumber = 202608040826; Schedules = (); ScriptMetaData = {}; SuiteEncodedTextKey = "baCdu0I0`1.2W],s"; SuiteVariables = "{
+﻿{EPVersionNumber = 202608040829; Schedules = (); ScriptMetaData = {}; SuiteEncodedTextKey = "baCdu0I0`1.2W],s"; SuiteVariables = "{
  password:\"string\",
- suiteName:\"firstEggplant Suite\"
+ password_demo:\"pppppppp\",
+ suiteName:\"firstEggplant Suite\",
+ theValue:\"236Z2089-067_AS\",
+ username_demo:\"Vijayalaxmi\"
 }"; Tags = (Chrome); helpedSuitesInfo = ({filePath = "../OneDrive - Ideabytes/BasicTraining.suite"; }); helperSuitesInfo = (); }

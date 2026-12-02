@@ -75,11 +75,11 @@ to executeDBQuery sqlQuery
 	try
 		put executeSQL(myDB, sqlQuery) into result
 		--log "Result:" && result
-		return result
 	catch err
 		logError "DB ERROR:" && err
 		throw err
 	end try
+	return result
 end executeDBQuery
 
 

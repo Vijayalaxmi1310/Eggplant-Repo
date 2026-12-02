@@ -1,0 +1,40 @@
+{
+	"lastmodifieddate": 1791960470.3839998,
+	"originalcapturelocation": [
+		195,
+		1041,
+		30,
+		37
+	],
+	"createddate": 1791960470.3839998,
+	"testlocationdata": [
+		{
+				"connectionportnum": 60345,
+				"properties": {
+					"CropRectangle": "[0,0,0,0]",
+					"Rotate": 0,
+					"Tolerance": "_45",
+					"HotSpot": "[9,15]",
+					"Scale": "    1",
+					"Discrepancy": "_0",
+					"SearchType": "Tolerant of Background"
+				},
+				"sutinfo": {
+					"epgw_path": "C:\\Program Files\\Eggplant\\Eggplant.app\\Resources\\epgw\\x86\\bin\\epgw.exe",
+					"Type": "RDP"
+				},
+				"name": "chrome_taskbar.png",
+				"connectionname": "171 SUT",
+				"type": 1,
+				"capturerect": [
+					195,
+					1041,
+					30,
+					37
+				],
+				"connectiontype": "RDP",
+				"connectionserverid": "192.168.1.171"
+			}
+	],
+	"name": "chrome_taskbar"
+}

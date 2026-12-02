@@ -1,8 +1,15 @@
 {
   "mcpServers": {
-    "eggplant-studio-54095": {
+    "eggplant-studio-61817": {
       "type": "http",
-      "url": "http://127.0.0.1:54095/mcp"
+      "url": "http://127.0.0.1:61817/mcp"
+    },
+    "eggplant-gateway-30832": {
+      "type": "http",
+      "url": "https://127.0.0.1:61843/mcp",
+      "headers": {
+        "Authorization": "Basic OTI3NWY5NDctZjU2ZC00YjA0LWEyMmEtZWFiZWVmZDRhMjdmOmI4ZWMyZDRhLTA3YzgtNDkzMi1hMjE3LTU2ZjlmMDVkOWM1MA=="
+      }
     }
   }
 }

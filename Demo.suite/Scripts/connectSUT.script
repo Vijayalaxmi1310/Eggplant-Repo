@@ -3,3 +3,14 @@ params sutName
 connect sutName
 log ConnectionInfo()
 wait 10
+
+
+DoubleClick Image:"ChromeIcon_singleSystem"
+Click Image:"GoogleIcon_Addressbar_SS"
+
+log ReadText(Description:"The price of the product 'Samsung galaxy s6'")
+
+
+DoubleClick text:"Google Chrome", dpi:"75", EnhanceLocalContrast:"Yes"
+
+DoubleClick text:"Google Chrome", dpi:"77", EnhanceLocalContrast:"Yes", IgnoreNewlines:"Yes", searchRectangle:(85,254,142,340)

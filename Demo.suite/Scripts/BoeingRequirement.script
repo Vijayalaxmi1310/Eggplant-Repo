@@ -1,0 +1,29 @@
+﻿to  createDynamicPartNumber
+	
+	Put the suiteVariables.theValue into currentID
+	-- Extract characters 11 to 13 (063)
+	Put char 10 to 12 of currentID into currentNumber
+	-- Convert to number and increment
+	Put currentNumber + 1 into nextNumber
+	
+	-- Preserve three-digit formatting
+	Put format("%03d", nextNumber) into updatedNumber
+	-- Reconstruct the ID
+	put "236Z2089-" & updatedNumber & "_AS" into theValue
+	-- Update the Suite Variable
+	Set the suiteVariables.theValue to theValue
+	
+	log theValue
+	
+End createDynamicPartNumber
+
+createDynamicPartNumber
+
+
+
+put char 10 to 12 of theValue as number into theNumber
+add 1 to theNumber
+
+put format("%03d", theNumber) into theNewNumber
+
+put "236Z2089-" & theNewNumber & "_AS" into theValue

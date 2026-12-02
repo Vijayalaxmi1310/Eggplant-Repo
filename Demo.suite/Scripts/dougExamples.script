@@ -12,3 +12,8 @@ add deposit but no more than 100 to availableBalance
 
 put "available balance is "& availableBalance
 
+
+
+put imageLocation(text:"My Apps") into myAppsArea
+set the searchrectangle to [[myAppsArea.x-30,myAppsArea.y+10],[myAppsArea.x+100,myAppsArea.y+400]]
+wait 5

@@ -1,0 +1,25 @@
+﻿click item 2 of EveryImageLocation(text:"Username")+[0,50]
+
+
+
+click imageName:"Favorites"
+
+
+repeat until ImageFound("Favorites")
+	click foundImageLocation()
+end repeat
+
+
+shell "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.181:/home/root/dmesg.text"&&quote&ResourcePath(global folderName)&quote&& ">"&&ResourcePath(global foldername)&"/processlogs.txt 2>&1"
+
+
+put "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.181:/home/root/dmesg.text"&&quote&ResourcePath(global folderName)&quote&& ">"&&ResourcePath(global foldername)&"/processlogs.txt 2>&1"
+
+
+put "/c scp -v root@10.123.200.181:/home/root/dmesg.text"&&quote&ResourcePath(global folderName)&quote&& ">"&&ResourcePath(global foldername)&"/processlogs.txt 2>&1" into cmd
+log cmd
+
+
+
+
+shell "C:\Windows\System32\cmd.exe", "/c scp -v root@10.123.200.180:/home/dmesg.text"&&quote&ResourcePath(global folderName)&quote&& ">"&&ResourcePath(global foldername)&"/processlogs.txt 2>&1"

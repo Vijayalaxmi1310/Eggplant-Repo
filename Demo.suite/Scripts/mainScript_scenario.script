@@ -1,0 +1,6 @@
+﻿
+
+set listOfScripts to ["masterScript_TC01","mscript_TC02"]
+repeat with each script of listOfScripts
+	RunWithNewResults script
+end repeat

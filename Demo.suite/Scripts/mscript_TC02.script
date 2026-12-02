@@ -1,0 +1,6 @@
+﻿Utils.connectSUT
+Utils.launchWebApp "firefox","amazon.com"
+Utils.loginApp "testuser1","testpassword1"
+Utils.searchProduct "898 product"
+Utils.associateActionID "actionID_01"
+Utils.logOut

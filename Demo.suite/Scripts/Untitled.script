@@ -24,6 +24,11 @@ log universal firstName
 log suiteName
 
 
+log the namedColors
+
+set the namedColors.lightBlue to color(49, 160, 231)
+log the namedColors
+
 click text:"Downloads"
 WaitFor 10, text:"The phone is a lie"
 
