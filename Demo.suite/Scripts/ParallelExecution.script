@@ -1,4 +1,9 @@
-﻿typetext windowsKey,r
+﻿params sutName
+Connect sutName
+wait 5
+
+
+typetext windowsKey,r
 typetext "chrome demoblaze.com",returnKey
 
 waitFor 40,text:"Product Store"
