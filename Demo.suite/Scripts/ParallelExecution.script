@@ -1,7 +1,4 @@
-﻿params sutName
-Connect sutName
-wait 5
-
+﻿
 
 typetext windowsKey,r
 typetext "chrome demoblaze.com",returnKey
