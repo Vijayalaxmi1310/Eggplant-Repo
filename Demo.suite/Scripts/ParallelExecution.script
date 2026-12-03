@@ -12,9 +12,8 @@ click text:"Add to Cart",waitFor:30
 captureScreen name:"Demoblaze HomePage"
 if imageFound(text:"Product added",waitFor:20)
 	Log "Product added"
-	click text:"OK",DPI:144,waitFor:10
+	click text:"OK",DPI:144,waitFor:10,contrast:"On", contrastColor:"#FFFFFF", contrastTolerance:"45",caseSensitive:Yes
 end if
-
 click text:"Cart"
 
 if ImageFound(text:"Samsung galaxy s6", waitFor:30)
